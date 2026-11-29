@@ -106,9 +106,7 @@ export default function NotesClient() {
 
       {isModalOpen && (
         <Modal onClose={() => setIsModalOpen(false)}>
-          <NoteForm
-            onCancel={() => setIsModalOpen(false)}
-          />
+          <NoteForm/>
         </Modal>
       )}
     </main>

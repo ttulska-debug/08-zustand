@@ -1,4 +1,5 @@
 import { dehydrate, HydrationBoundary } from "@tanstack/react-query";
+import type { Metadata } from "next";
 
 import { getQueryClient } from "@/lib/queryClient";
 import { fetchNotes } from "@/lib/api";
@@ -48,4 +49,38 @@ export default async function NotesPage({ params }: Props) {
       <NotesClient tag={tag} />
     </HydrationBoundary>
   );
+}
+
+export async function generateMetadata({
+  params,
+}: Props): Promise<Metadata> {
+  const { slug } = await params;
+  const selectedTag = slug[0];
+
+  const isAllNotes = selectedTag === "all";
+  const title = isAllNotes
+    ? "All Notes | NoteHub"
+    : `${selectedTag} Notes | NoteHub`;
+
+  const description = isAllNotes
+    ? "View and manage all your personal notes in NoteHub."
+    : `View and manage your ${selectedTag} notes in NoteHub.`;
+
+  return {
+    title,
+    description,
+    openGraph: {
+      title,
+      description,
+      url: `https://notehub.com/notes/filter/${selectedTag}`,
+      images: [
+        {
+          url: "https://ac.goit.global/fullstack/react/notehub-og-meta.jpg",
+          width: 1200,
+          height: 630,
+          alt: "NoteHub - Notes",
+        },
+      ],
+    },
+  };
 }

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 
 import {
   useQuery,
@@ -13,8 +14,6 @@ import { fetchNotes } from "@/lib/api";
 import type { NoteTag } from "@/types/note";
 
 import NoteList from "@/components/NoteList/NoteList";
-import Modal from "@/components/Modal/Modal";
-import NoteForm from "@/components/NoteForm/NoteForm";
 import Pagination from "@/components/Pagination/Pagination";
 import SearchBox from "@/components/SearchBox/SearchBox";
 
@@ -29,7 +28,6 @@ interface NotesClientProps {
 export default function NotesClient({ tag }: NotesClientProps) {
   const [page, setPage] = useState(1);
   const [search, setSearch] = useState("");
-  const [isModalOpen, setIsModalOpen] = useState(false);
 
   const updateSearch = useDebouncedCallback(
     (value: string) => {
@@ -70,13 +68,12 @@ export default function NotesClient({ tag }: NotesClientProps) {
           />
         )}
 
-        <button
+        <Link
+          href="/notes/action/create"
           className={css.button}
-          type="button"
-          onClick={() => setIsModalOpen(true)}
         >
           Create note +
-        </button>
+        </Link>
       </header>
 
       {isPending && (
@@ -104,14 +101,6 @@ export default function NotesClient({ tag }: NotesClientProps) {
 
       {data && data.notes.length > 0 && (
         <NoteList notes={data.notes} />
-      )}
-
-      {isModalOpen && (
-        <Modal onClose={() => setIsModalOpen(false)}>
-          <NoteForm
-            onCancel={() => setIsModalOpen(false)}
-          />
-        </Modal>
       )}
     </main>
   );
